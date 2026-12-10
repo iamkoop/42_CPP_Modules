@@ -71,7 +71,7 @@ class Phonebook {
 			std::cout << std::right << std::setw(10) << "Nickname" << "\n";
 			for (int i = 0; i < len; i++)
 			{
-				std::cout << std::right << std::setw(10) << "Index" << "|";
+				std::cout << std::right << std::setw(10) << i << "|";
 				std::cout << std::right << std::setw(10) << formatContactVarToPrnt(contacts[i].getFirstName()) << "|";
 				std::cout << std::right << std::setw(10) << formatContactVarToPrnt(contacts[i].getLastName()) << "|";
 				std::cout << std::right << std::setw(10) << formatContactVarToPrnt(contacts[i].getNickname()) << "\n";
