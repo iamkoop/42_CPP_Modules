@@ -7,7 +7,7 @@ SRC = Phonebook.cpp
 OFILES = $(SRC:.cpp=.o)
 DFILES = $(SRC:.cpp=.d)
 
-NAME = megaphone
+NAME = phonebook
 CREATE = ar rcs
 REMOVE = rm -f
 
