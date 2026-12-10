@@ -2,7 +2,7 @@ CC = c++
 
 CPPFLAGS = -Werror -Wall -Wextra -MMD -std=c++98
 
-SRC = phonebook.cpp
+SRC = Phonebook.cpp
 
 OFILES = $(SRC:.cpp=.o)
 DFILES = $(SRC:.cpp=.d)
