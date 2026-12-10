@@ -57,6 +57,46 @@ class Phonebook {
 				}
 			}
 		}
+		void printAllContacts(int len)
+		{
+			for (int i = 0; i < len; i++)
+			{
+				std::cout << contacts[i].getFirstName() << "|";
+				std::cout << contacts[i].getLastName() << "|";
+				std::cout << contacts[i].getNickname() << "|";
+				std::cout << contacts[i].getPhoneNumber() << "|";
+				std::cout << contacts[i].getDarkestSecret() << "\n";
+			}
+		}
+		int requestedIndex(int curr_index, bool phonebook_full)
+		{
+			std::string input;
+			std::getline(std::cin,input);
+			int	num = curr_index;
+			if(phonebook_full)
+				num = 7;
+			int requested_index = input[0] - '0';
+			if(input.size() == 1 && std::isdigit(input[0]))
+			{
+				if((phonebook_full && requested_index > 7) || (!phonebook_full && requested_index > curr_index))
+				{
+					std::cout << "Index you provided is out of bounds, please provide a num between 0 and " << (num) << "\n";
+					return -1;
+				}
+				else
+					return requested_index;
+			}
+			std::cout << "Input Wrong, Enter a digit between 0-7\n";
+			return -1;
+		}
+		void printContactdetails(int index)
+		{
+				std::cout << contacts[index].getFirstName() << "\n";
+				std::cout << contacts[index].getLastName() << "\n";
+				std::cout << contacts[index].getNickname() << "\n";
+				std::cout << contacts[index].getPhoneNumber() << "\n";
+				std::cout << contacts[index].getDarkestSecret() << "\n";
+		}
 	public:
 		const Contact* getContacts() {return contacts;}
 		void addContact(size_t index)
@@ -78,17 +118,19 @@ class Phonebook {
 			contacts[index].setPhoneNumber(phone_number);
 			contacts[index].setDarkestSecret(darkest_secret);
 		}
-		void searchContact(int index, bool phonebook_full)
+		void searchContact(int curr_index, bool phonebook_full)
 		{
-			for (size_t i = 0; i < 8; i++)
-			{
-				std::cout << contacts[i].getFirstName() << "|";
-				std::cout << contacts[i].getLastName() << "|";
-				std::cout << contacts[i].getNickname() << "|";
-				std::cout << contacts[i].getPhoneNumber() << "|";
-				std::cout << contacts[i].getDarkestSecret() << "\n";
-			}
+			printAllContacts(curr_index);
 			std::cout << "Please specify index of the contact info you need.\n";
+			while (1)
+			{
+				int index = requestedIndex(curr_index, phonebook_full);
+				if(index > -1)
+				{
+					printContactdetails(index);
+					return;
+				}
+			}
 		}
 };
 
