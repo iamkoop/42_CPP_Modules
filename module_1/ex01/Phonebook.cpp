@@ -57,15 +57,25 @@ class Phonebook {
 				}
 			}
 		}
+		std::string formatContactVarToPrnt(std::string elem)
+		{
+			if(elem.size() > 10)
+				return elem.substr(0,9) + ".";
+			return elem;
+				
+		}
 		void printAllContacts(int len)
 		{
+			std::cout << std::right << std::setw(10) << "Index" << "|";
+			std::cout << std::right << std::setw(10) << "First_Name" << "|";
+			std::cout << std::right << std::setw(10) << "Last_Name" << "|";
+			std::cout << std::right << std::setw(10) << "Nickname" << "\n";
 			for (int i = 0; i < len; i++)
 			{
-				std::cout << contacts[i].getFirstName() << "|";
-				std::cout << contacts[i].getLastName() << "|";
-				std::cout << contacts[i].getNickname() << "|";
-				std::cout << contacts[i].getPhoneNumber() << "|";
-				std::cout << contacts[i].getDarkestSecret() << "\n";
+				std::cout << std::right << std::setw(10) << "Index" << "|";
+				std::cout << std::right << std::setw(10) << formatContactVarToPrnt(contacts[i].getFirstName()) << "|";
+				std::cout << std::right << std::setw(10) << formatContactVarToPrnt(contacts[i].getLastName()) << "|";
+				std::cout << std::right << std::setw(10) << formatContactVarToPrnt(contacts[i].getNickname()) << "\n";
 			}
 		}
 		int requestedIndex(int curr_index, bool phonebook_full)
@@ -78,9 +88,9 @@ class Phonebook {
 			int requested_index = input[0] - '0';
 			if(input.size() == 1 && std::isdigit(input[0]))
 			{
-				if((phonebook_full && requested_index > 7) || (!phonebook_full && requested_index > curr_index))
+				if((phonebook_full && requested_index > 7) || (!phonebook_full && requested_index >= curr_index))
 				{
-					std::cout << "Index you provided is out of bounds, please provide a num between 0 and " << (num) << "\n";
+					std::cout << "Index you provided is out of bounds, please provide a num from 0 - " << (num -1) << "\n";
 					return -1;
 				}
 				else
@@ -91,11 +101,11 @@ class Phonebook {
 		}
 		void printContactdetails(int index)
 		{
-				std::cout << contacts[index].getFirstName() << "\n";
-				std::cout << contacts[index].getLastName() << "\n";
-				std::cout << contacts[index].getNickname() << "\n";
-				std::cout << contacts[index].getPhoneNumber() << "\n";
-				std::cout << contacts[index].getDarkestSecret() << "\n";
+				std::cout << "first name    : " << contacts[index].getFirstName() << "\n";
+				std::cout << "last name     : " << contacts[index].getLastName() << "\n";
+				std::cout << "nickname      : " << contacts[index].getNickname() << "\n";
+				std::cout << "phonenumber   : " << contacts[index].getPhoneNumber() << "\n";
+				std::cout << "darkest secret: " << contacts[index].getDarkestSecret() << "\n";
 		}
 	public:
 		const Contact* getContacts() {return contacts;}
