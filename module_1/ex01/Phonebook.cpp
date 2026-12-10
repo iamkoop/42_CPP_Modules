@@ -1,5 +1,4 @@
-#include <iostream>
-#include <iomanip> 
+#include "Phonebook.hpp"
 
 class Contact {
 	private:
@@ -157,7 +156,7 @@ int main()
 		std::getline(std::cin,input);
 		if(input == "ADD")
 		{
-			if(index == 8)
+			if(index == 9)
 			{
 				index = 0;
 				phonebook_full = 1;
