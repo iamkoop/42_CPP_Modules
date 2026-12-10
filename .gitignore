@@ -1,7 +1,7 @@
 *
 !*/
 !*.cpp
-!*.h
+!*.hpp
 !Makefile
 !.gitignore
 .vscode
