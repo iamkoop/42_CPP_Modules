@@ -1,8 +1,9 @@
 CC = c++
 
-CPPFLAGS = -Werror -Wall -Wextra -MMD -std=c++98
+CPPFLAGS = -Werror -Wall -Wextra -MMD -std=c++98 -Iheaders
 
-SRC = Phonebook.cpp
+SRC = src/Phonebook.cpp src/Contact.cpp main.cpp
+HEADERS = headers/Phonebook.hpp headers/Contact.hpp  headers/main.hpp 
 
 OFILES = $(SRC:.cpp=.o)
 DFILES = $(SRC:.cpp=.d)
@@ -16,7 +17,7 @@ REMOVE = rm -f
 
 all: $(NAME)
 
-$(NAME): $(OFILES)
+$(NAME): $(HEADER) $(OFILES)
 	$(CC) $(CPPFLAGS) $(OFILES)  -o $(NAME)
 
 fclean: clean
