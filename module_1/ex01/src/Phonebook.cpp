@@ -89,7 +89,13 @@ void Phonebook::addContact(size_t index)
 }
 void Phonebook::searchContact(int curr_index, bool phonebook_full)
 {
-	printAllContacts(curr_index);
+	if(curr_index == 0 && !phonebook_full)
+	{
+		std::cout << "Phonebook is Empty, please user the ADD cmd to create a Contact!\n";
+		return ;
+	}
+	else
+		printAllContacts(curr_index);
 	std::cout << "Please specify index of the contact info you need.\n";
 	while (1)
 	{
