@@ -13,16 +13,13 @@ int main()
 		std::getline(std::cin,input);
 		if(input == "ADD")
 		{
-			if(index == 9)
+			if(index == 8)
 			{
 				index = 0;
 				phonebook_full = 1;
 			}
-			else
-			{
-				book.addContact(index);
-				index++;
-			}
+			book.addContact(index);
+			index++;
 		}
 		if(input == "SEARCH")
 			book.searchContact(index, phonebook_full);
