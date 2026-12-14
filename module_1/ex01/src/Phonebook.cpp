@@ -24,8 +24,13 @@ std::string Phonebook::formatContactVarToPrnt(std::string elem)
 	return elem;
 		
 }
-void Phonebook::printAllContacts(int len)
+void Phonebook::printAllContacts(int len, bool phonebook_full)
 {
+	int length;
+
+	length = 8;
+	if(!phonebook_full)
+		length = len;
 	std::cout << std::right << std::setw(10) << "Index" << "|";
 	std::cout << std::right << std::setw(10) << "First_Name" << "|";
 	std::cout << std::right << std::setw(10) << "Last_Name" << "|";
@@ -95,7 +100,7 @@ void Phonebook::searchContact(int curr_index, bool phonebook_full)
 		return ;
 	}
 	else
-		printAllContacts(curr_index);
+		printAllContacts(curr_index, phonebook_full);
 	std::cout << "Please specify index of the contact info you need.\n";
 	while (1)
 	{
