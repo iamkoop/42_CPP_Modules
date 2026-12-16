@@ -17,7 +17,7 @@ REMOVE = rm -f
 
 all: $(NAME)
 
-$(NAME): $(HEADER) $(OFILES)
+$(NAME): $(HEADERS) $(OFILES)
 	$(CC) $(CPPFLAGS) $(OFILES)  -o $(NAME)
 
 fclean: clean
