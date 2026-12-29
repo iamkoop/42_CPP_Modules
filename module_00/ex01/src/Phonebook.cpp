@@ -35,7 +35,7 @@ void Phonebook::printAllContacts(int len, bool phonebook_full)
 	std::cout << std::right << std::setw(10) << "First_Name" << "|";
 	std::cout << std::right << std::setw(10) << "Last_Name" << "|";
 	std::cout << std::right << std::setw(10) << "Nickname" << "\n";
-	for (int i = 0; i < len; i++)
+	for (int i = 0; i < length; i++)
 	{
 		std::cout << std::right << std::setw(10) << i << "|";
 		std::cout << std::right << std::setw(10) << formatContactVarToPrnt(contacts[i].getFirstName()) << "|";
