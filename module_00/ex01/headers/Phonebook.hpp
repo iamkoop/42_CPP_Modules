@@ -8,6 +8,7 @@ class Phonebook
 {
 	private:
 		Contact contacts[8];
+		bool checkInputValidity(std::string input);
 		void saveContactField(std::string field_name, std::string &field);
 		std::string formatContactVarToPrnt(std::string elem);
 		void printAllContacts(int len, bool phonebook_full);

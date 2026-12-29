@@ -1,5 +1,15 @@
 #include "main.hpp"
 
+bool Phonebook::checkInputValidity(std::string input)
+{
+	for (size_t i = 0; input[i]; i++)
+	{
+		if(!isprint(input[i]))
+			return 0;
+	}
+	return 1;
+}
+
 void Phonebook::saveContactField(std::string field_name, std::string &field)
 {
 	std::string input;
@@ -10,6 +20,8 @@ void Phonebook::saveContactField(std::string field_name, std::string &field)
 		std::getline(std::cin,input);
 		if(input.empty())
 			std::cout << field_name << " is Empty. Try again!\n";
+		else if(!checkInputValidity(input))
+			std::cout << "Invalid Input. Try again!\n";
 		else
 		{
 			field = input;
