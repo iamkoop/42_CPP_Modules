@@ -2,6 +2,7 @@
 #define PHONEBOOK_H
 
 #include <string>
+#include <cstdio>
 #include "Contact.hpp"
 
 class Phonebook

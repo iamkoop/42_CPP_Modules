@@ -17,11 +17,16 @@ void Phonebook::saveContactField(std::string field_name, std::string &field)
 	std::cout << "Please enter your " << field_name << "\n";
 	while (1)
 	{
-		std::getline(std::cin,input);
-		if(input.empty())
+		if(!std::getline(std::cin,input))
+		{
+			std::clearerr(stdin);
+			std::cin.clear();
+			std::cout << "Invalid Input Try again!\n";
+		}
+		else if(input.empty())
 			std::cout << field_name << " is Empty. Try again!\n";
 		else if(!checkInputValidity(input))
-			std::cout << "Invalid Input. Try again!\n";
+			std::cout << "Invalid Input Try again!\n";
 		else
 		{
 			field = input;
@@ -58,7 +63,12 @@ void Phonebook::printAllContacts(int len, bool phonebook_full)
 int Phonebook::requestedIndex(int curr_index, bool phonebook_full)
 {
 	std::string input;
-	std::getline(std::cin,input);
+	while(!std::getline(std::cin,input))
+	{
+		std::clearerr(stdin);
+		std::cin.clear();
+		std::cout << "Invalid Input Try again!\n";
+	}
 	int	num = curr_index;
 	if(phonebook_full)
 		num = 7;

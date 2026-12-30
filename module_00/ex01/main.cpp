@@ -10,8 +10,12 @@ int main()
 	while (1)
 	{
 		std::cout << "Do you want to ADD, SEARCH or EXIT? Type the respective command: \n";
-		std::getline(std::cin,input);
-		if(input == "ADD")
+		if(!std::getline(std::cin,input))
+		{
+			std::clearerr(stdin);
+			std::cin.clear();
+		}
+		else if(input == "ADD")
 		{
 			if(index == 8)
 			{
@@ -21,9 +25,9 @@ int main()
 			book.addContact(index);
 			index++;
 		}
-		if(input == "SEARCH")
+		else if(input == "SEARCH")
 			book.searchContact(index, phonebook_full);
-		if(input == "EXIT")
+		else if(input == "EXIT")
 			return(1);
 	}	
 }
